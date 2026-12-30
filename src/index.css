@@ -5,6 +5,7 @@
   --color-bg: #f8f7f4;
   --color-surface: #ffffff;
   --color-subtle: #f1f0ec;
+  --color-border: #e4e2da;
   --color-ink: #1a1a19;
   --color-ink-muted: #6b6a65;
   --color-accent: #2493e2;
@@ -29,5 +30,29 @@
     background-color: var(--color-bg);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(26, 26, 25, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 26, 25, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 25%,
+    #000 55%,
+    transparent 100%
+  );
 }
