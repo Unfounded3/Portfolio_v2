@@ -166,7 +166,7 @@ const IRDM_BENCHMARKS = [
 
 export function ProjectsPage() {
   return (
-    <div className="space-y-20">
+    <div className="space-y-14">
       <section className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
           <h1 className="font-display text-ink text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
@@ -183,7 +183,7 @@ export function ProjectsPage() {
 
         <div className="divide-border min-w-0 divide-y lg:col-span-8">
           {PROJECTS.map((project, index) => (
-            <Reveal key={project.id} className={index === 0 ? 'pb-12' : 'py-12'}>
+            <Reveal key={project.id} className={index === 0 ? 'pb-8' : 'py-8'}>
               <article className="space-y-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="text-ink-muted font-mono text-xs tabular-nums">
@@ -258,25 +258,29 @@ export function ProjectsPage() {
             <table className="w-full min-w-[520px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-border border-b font-mono text-[11px] uppercase">
-                  <th className="text-ink-muted px-4 py-3 font-medium">Dataset</th>
-                  <th className="text-ink-muted px-4 py-3 font-medium">Method</th>
-                  <th className="text-ink-muted px-4 py-3 text-right font-medium">
+                  <th className="text-ink-muted px-3.5 py-2.5 font-medium">Dataset</th>
+                  <th className="text-ink-muted px-3.5 py-2.5 font-medium">Method</th>
+                  <th className="text-ink-muted px-3.5 py-2.5 text-right font-medium">
                     nDCG@5
                   </th>
-                  <th className="text-ink-muted px-4 py-3 text-right font-medium">P@5</th>
-                  <th className="text-ink-muted px-4 py-3 text-right font-medium">R@5</th>
+                  <th className="text-ink-muted px-3.5 py-2.5 text-right font-medium">
+                    P@5
+                  </th>
+                  <th className="text-ink-muted px-3.5 py-2.5 text-right font-medium">
+                    R@5
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-border/70 divide-y font-mono text-xs tabular-nums">
                 {IRDM_BENCHMARKS.map((row) => (
                   <tr key={`${row.dataset}-${row.method}`}>
-                    <td className="text-ink-muted px-4 py-3">{row.dataset}</td>
-                    <td className="text-ink px-4 py-3 font-medium">{row.method}</td>
-                    <td className="text-ink px-4 py-3 text-right font-medium">
+                    <td className="text-ink-muted px-3.5 py-2.5">{row.dataset}</td>
+                    <td className="text-ink px-3.5 py-2.5 font-medium">{row.method}</td>
+                    <td className="text-ink px-3.5 py-2.5 text-right font-medium">
                       {row.ndcg}
                     </td>
-                    <td className="text-ink-muted px-4 py-3 text-right">{row.p5}</td>
-                    <td className="text-ink-muted px-4 py-3 text-right">{row.r5}</td>
+                    <td className="text-ink-muted px-3.5 py-2.5 text-right">{row.p5}</td>
+                    <td className="text-ink-muted px-3.5 py-2.5 text-right">{row.r5}</td>
                   </tr>
                 ))}
               </tbody>
@@ -292,7 +296,7 @@ export function ProjectsPage() {
           </h2>
         </div>
         <div className="divide-border min-w-0 divide-y lg:col-span-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3">
             <div>
               <p className="text-ink font-semibold">Personal Portfolio v1</p>
               <p className="text-ink-muted mt-0.5 text-sm">
@@ -310,7 +314,7 @@ export function ProjectsPage() {
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
-          <div className="flex flex-wrap items-baseline justify-between gap-3 pt-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 pt-3">
             <div>
               <p className="text-ink font-semibold">Calculator</p>
               <p className="text-ink-muted mt-0.5 text-sm">

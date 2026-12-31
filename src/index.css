@@ -44,11 +44,12 @@
   );
   --glass-card-bg: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.5) 0%,
-    rgba(255, 255, 255, 0.34) 100%
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.24) 100%
   );
-  --glass-card-border: rgba(255, 255, 255, 0.52);
-  --glass-card-shadow: 0 8px 24px -18px rgba(26, 26, 25, 0.14);
+  --glass-card-border: rgba(255, 255, 255, 0.4);
+  --glass-card-shadow: 0 6px 20px -18px rgba(26, 26, 25, 0.1);
+  --email-popover-bg: rgba(255, 255, 255, 0.92);
   --glass-border: rgba(255, 255, 255, 0.74);
   --glass-outer-ring: rgba(26, 26, 25, 0.08);
   --glass-specular-top: rgba(255, 255, 255, 0.92);
@@ -100,11 +101,12 @@
   );
   --glass-card-bg: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.055) 0%,
-    rgba(255, 255, 255, 0.03) 100%
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.02) 100%
   );
-  --glass-card-border: rgba(255, 255, 255, 0.09);
-  --glass-card-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.45);
+  --glass-card-border: rgba(255, 255, 255, 0.07);
+  --glass-card-shadow: 0 8px 22px -18px rgba(0, 0, 0, 0.38);
+  --email-popover-bg: rgba(20, 25, 30, 0.92);
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-outer-ring: rgba(0, 0, 0, 0.45);
   --glass-specular-top: rgba(255, 255, 255, 0.2);
@@ -207,6 +209,14 @@ html.lenis body {
   box-shadow: var(--glass-card-shadow);
 }
 
+.email-popover-surface {
+  background: var(--email-popover-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1.5px solid var(--brand-accent);
+  box-shadow: var(--glass-shadow);
+}
+
 .liquid-glass-sheen {
   position: relative;
   overflow: hidden;
@@ -234,7 +244,8 @@ html.lenis body {
 @media (prefers-reduced-transparency: reduce) {
   .liquid-glass,
   .liquid-glass-drawer,
-  .timeline-card-surface {
+  .timeline-card-surface,
+  .email-popover-surface {
     background: var(--glass-solid-fallback);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;

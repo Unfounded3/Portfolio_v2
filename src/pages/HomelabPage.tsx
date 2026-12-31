@@ -64,7 +64,7 @@ export function HomelabPage() {
           </p>
         </div>
 
-        <div className="space-y-16 lg:col-span-8">
+        <div className="space-y-12 lg:col-span-8">
           <Reveal>
             <h2 className="font-display text-ink text-2xl font-bold tracking-tight">
               Current machine — Dell host (Debian 13)
@@ -73,7 +73,7 @@ export function HomelabPage() {
               {NODE_FACTS.map((item) => (
                 <div
                   key={item.label}
-                  className="grid gap-1 py-4 text-sm sm:grid-cols-12 sm:items-baseline sm:gap-4"
+                  className="grid gap-1 py-3 text-sm sm:grid-cols-12 sm:items-baseline sm:gap-4"
                 >
                   <dt className="text-ink-muted font-medium sm:col-span-4">
                     {item.label}
@@ -92,7 +92,7 @@ export function HomelabPage() {
               {ROADMAP.map((step) => (
                 <li
                   key={step.phase}
-                  className="grid gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                  className="grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6"
                 >
                   <div className="sm:col-span-3">
                     <p className="text-ink font-mono text-xs font-medium tabular-nums">

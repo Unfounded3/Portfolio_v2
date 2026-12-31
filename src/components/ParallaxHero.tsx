@@ -1,11 +1,13 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { useRef } from 'react';
-import { EmailPopover } from './EmailPopover';
+import { useRef, useState } from 'react';
+import { EmailPopoverButton, EmailPopoverPanel } from './EmailPopover';
 import { FLUID_EASE } from './Reveal';
 
 export function ParallaxHero() {
   const heroRef = useRef<HTMLElement>(null);
+  const emailTriggerRef = useRef<HTMLButtonElement>(null);
+  const [emailOpen, setEmailOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -69,30 +71,22 @@ export function ParallaxHero() {
         transition={{ duration: 0.7, ease: FLUID_EASE }}
         className="relative z-10 mx-auto max-w-2xl"
       >
-        <h1 className="font-display text-ink text-4xl leading-[1.06] font-extrabold tracking-[-0.035em] sm:text-5xl md:text-6xl lg:text-[3.75rem]">
+        <p className="text-accent-secondary font-mono text-xs font-medium tracking-wide sm:text-[13px]">
+          Virginia Tech CS &apos;28 · Math Minor · VTURCS Lab
+        </p>
+
+        <h1 className="font-display text-ink mt-4 text-4xl leading-[1.06] font-extrabold tracking-[-0.035em] sm:text-5xl md:text-6xl lg:text-[3.75rem]">
           Sai Lalit Chandra Kakumani
         </h1>
 
-        <div className="text-ink-muted mx-auto mt-6 max-w-xl space-y-1.5 text-sm leading-relaxed sm:text-[15px]">
-          <p>
-            Computer Science student at Virginia Tech (Math minor, graduating December
-            2028) and undergraduate researcher in the VTURCS Lab.
-          </p>
-          <p>
-            Most of my time goes into search and retrieval prototypes, practical LLM
-            tools, and self-hosted software.
-          </p>
-          <p>
-            I also run a Debian 13 home server where I test backups, automation scripts,
-            and hardware ideas.
-          </p>
-          <p>
-            Outside of class and lab work, I like taking rough ideas from hackathons or
-            notes and turning them into real builds.
-          </p>
-        </div>
+        <p className="text-ink-muted mx-auto mt-5 max-w-2xl text-base leading-relaxed text-balance sm:text-lg">
+          Most of my time goes into search and retrieval prototypes, practical LLM tools,
+          and my Debian 13 home server. I like turning rough ideas from class, lab work,
+          or hackathons into things people can actually test and use.
+        </p>
 
-        <div className="mt-9 flex flex-wrap items-start justify-center gap-3">
+        {/* Centered action row — overlay popover causes 0px layout shift */}
+        <div className="relative mt-9 inline-flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={handleScrollToTimeline}
@@ -102,7 +96,17 @@ export function ParallaxHero() {
             <ArrowDown className="h-4 w-4" aria-hidden="true" />
           </button>
 
-          <EmailPopover triggerLabel="Email" />
+          <EmailPopoverButton
+            open={emailOpen}
+            onToggle={() => setEmailOpen((prev) => !prev)}
+            triggerRef={emailTriggerRef}
+          />
+
+          <EmailPopoverPanel
+            open={emailOpen}
+            onClose={() => setEmailOpen(false)}
+            triggerRef={emailTriggerRef}
+          />
         </div>
 
         <div className="text-ink-muted mt-6 flex items-center justify-center gap-6 text-sm">
@@ -132,7 +136,6 @@ export function ParallaxHero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%]"
       >
-        {/* Layer 1 — Distant ridge */}
         <motion.svg
           style={{ y: ridgeFarY }}
           viewBox="0 0 1440 320"
@@ -145,7 +148,6 @@ export function ParallaxHero() {
           />
         </motion.svg>
 
-        {/* Layer 2 — Mid-distance ridge */}
         <motion.svg
           style={{ y: ridgeMidY }}
           viewBox="0 0 1440 320"
@@ -158,7 +160,6 @@ export function ParallaxHero() {
           />
         </motion.svg>
 
-        {/* Layer 3 — Mid-foreground ridge */}
         <motion.svg
           style={{ y: ridgeNearY }}
           viewBox="0 0 1440 320"
@@ -171,7 +172,6 @@ export function ParallaxHero() {
           />
         </motion.svg>
 
-        {/* Layer 4 — Ground plane seamlessly blending into the chapter break bridge */}
         <motion.svg
           style={{ y: ridgeFrontY }}
           viewBox="0 0 1440 200"
