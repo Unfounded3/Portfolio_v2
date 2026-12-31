@@ -17,13 +17,13 @@ interface ParallaxTimelineProps {
 }
 
 const ERA_COLORS = {
-  light: ['#f2efe7', '#eaeff3', '#e2e9ef'] as const,
-  dark: ['#111211', '#13181d', '#141d26'] as const,
+  light: ['#e1e7ec', '#dae2ea', '#d1dce6'] as const,
+  dark: ['#141b22', '#17212b', '#1a2735'] as const,
 };
 
 function TimelineCardContent({ entry }: { entry: TimelineEntry }) {
   return (
-    <div className="timeline-card-surface rounded-2xl p-5 sm:p-6">
+    <div className="timeline-card-surface hover:bg-surface/65 rounded-2xl p-5 transition-colors sm:p-6">
       <p className="text-ink-muted font-mono text-xs tabular-nums">{entry.period}</p>
 
       <h3 className="font-display text-ink mt-1.5 text-lg font-bold tracking-tight sm:text-xl">
@@ -104,7 +104,7 @@ export function ParallaxTimeline({ theme }: ParallaxTimelineProps) {
       style={{
         backgroundColor: shouldReduceMotion ? palette[0] : sectionBg,
       }}
-      className="relative w-full px-6 py-20 md:px-12 md:py-28 lg:px-16"
+      className="relative w-full px-6 pt-16 pb-24 md:px-12 md:pt-20 md:pb-28 lg:px-16"
     >
       <div className="mx-auto max-w-[1440px]">
         <div className="flex flex-col items-center gap-6 text-center">

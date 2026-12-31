@@ -10,7 +10,7 @@
   --surface-subtle: #eeebe4;
   --line-hairline: rgba(26, 26, 25, 0.1);
   --text-primary: #1a1a19;
-  --text-muted: #52555a;
+  --text-muted: #4a4f55;
   --brand-accent: #2493e2;
   --brand-accent-ink: #1466a6;
   --brand-accent-fill: #1466a6;
@@ -19,11 +19,12 @@
 
   /* Parallax hero sky & Blue Ridge muted silhouettes (Light) */
   --sky-top: #f7f5f0;
-  --sky-bottom: #e8eef2;
-  --ridge-far: #d6e0e6;
-  --ridge-mid: #c5d3dc;
-  --ridge-near: #d9d6cc;
-  --ridge-front: #f2efe7;
+  --sky-bottom: #e6edf2;
+  --ridge-far: #d3dee6;
+  --ridge-mid: #c0d0db;
+  --ridge-near: #d4d3cb;
+  --ridge-front: #e1e7ec;
+  --bridge-bg: #e1e7ec;
 
   /* Apple-style Liquid Glass (Light) */
   --glass-bg: linear-gradient(
@@ -43,9 +44,11 @@
   );
   --glass-card-bg: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(255, 255, 255, 0.58) 100%
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.34) 100%
   );
+  --glass-card-border: rgba(255, 255, 255, 0.52);
+  --glass-card-shadow: 0 8px 24px -18px rgba(26, 26, 25, 0.14);
   --glass-border: rgba(255, 255, 255, 0.74);
   --glass-outer-ring: rgba(26, 26, 25, 0.08);
   --glass-specular-top: rgba(255, 255, 255, 0.92);
@@ -72,11 +75,12 @@
 
   /* Parallax hero sky & Blue Ridge muted silhouettes (Dark) */
   --sky-top: #101212;
-  --sky-bottom: #182128;
+  --sky-bottom: #151c22;
   --ridge-far: #202d37;
-  --ridge-mid: #1b252d;
-  --ridge-near: #171d20;
-  --ridge-front: #111211;
+  --ridge-mid: #1a242c;
+  --ridge-near: #161d23;
+  --ridge-front: #141b22;
+  --bridge-bg: #141b22;
 
   /* Apple-style Liquid Glass (Dark) */
   --glass-bg: linear-gradient(
@@ -96,9 +100,11 @@
   );
   --glass-card-bg: linear-gradient(
     180deg,
-    rgba(34, 38, 40, 0.72) 0%,
-    rgba(22, 25, 27, 0.58) 100%
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.03) 100%
   );
+  --glass-card-border: rgba(255, 255, 255, 0.09);
+  --glass-card-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.45);
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-outer-ring: rgba(0, 0, 0, 0.45);
   --glass-specular-top: rgba(255, 255, 255, 0.2);
@@ -195,13 +201,10 @@ html.lenis body {
 
 .timeline-card-surface {
   background: var(--glass-card-bg);
-  backdrop-filter: blur(14px) saturate(135%);
-  -webkit-backdrop-filter: blur(14px) saturate(135%);
-  border: 1px solid var(--glass-border);
-  box-shadow:
-    0 0 0 1px var(--glass-outer-ring),
-    inset 0 1px 0 var(--glass-specular-top),
-    0 10px 30px -18px rgba(26, 26, 25, 0.16);
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  border: 1px solid var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
 }
 
 .liquid-glass-sheen {

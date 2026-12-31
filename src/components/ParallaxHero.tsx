@@ -1,14 +1,10 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { EmailPopover } from './EmailPopover';
 import { FLUID_EASE } from './Reveal';
 
-interface ParallaxHeroProps {
-  onOpenAssistant: () => void;
-}
-
-export function ParallaxHero({ onOpenAssistant }: ParallaxHeroProps) {
+export function ParallaxHero() {
   const heroRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -21,11 +17,11 @@ export function ParallaxHero({ onOpenAssistant }: ParallaxHeroProps) {
   const textY = useTransform(
     scrollYProgress,
     [0, 1],
-    shouldReduceMotion ? [0, 0] : [0, 72],
+    shouldReduceMotion ? [0, 0] : [0, 68],
   );
   const textOpacity = useTransform(
     scrollYProgress,
-    [0, 0.72],
+    [0, 0.78],
     shouldReduceMotion ? [1, 1] : [1, 0],
   );
   const ridgeFarY = useTransform(
@@ -46,11 +42,12 @@ export function ParallaxHero({ onOpenAssistant }: ParallaxHeroProps) {
   const ridgeFrontY = useTransform(
     scrollYProgress,
     [0, 1],
-    shouldReduceMotion ? [0, 0] : [0, 22],
+    shouldReduceMotion ? [0, 0] : [0, 18],
   );
 
   const handleScrollToTimeline = () => {
-    const el = document.getElementById('timeline');
+    const el =
+      document.getElementById('stack-bridge') ?? document.getElementById('timeline');
     if (el) {
       el.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth' });
     }
@@ -70,69 +67,70 @@ export function ParallaxHero({ onOpenAssistant }: ParallaxHeroProps) {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: FLUID_EASE }}
-        className="relative z-10 mx-auto max-w-3xl"
+        className="relative z-10 mx-auto max-w-2xl"
       >
-        <h1 className="font-display text-ink text-4xl leading-[1.06] font-extrabold tracking-[-0.035em] sm:text-5xl md:text-6xl lg:text-[4rem]">
+        <h1 className="font-display text-ink text-4xl leading-[1.06] font-extrabold tracking-[-0.035em] sm:text-5xl md:text-6xl lg:text-[3.75rem]">
           Sai Lalit Chandra Kakumani
         </h1>
 
-        <p className="text-ink-muted mx-auto mt-5 max-w-xl text-base leading-relaxed sm:text-lg">
-          Computer Science at Virginia Tech (&apos;28) · Undergraduate Researcher at
-          VTURCS Lab
-        </p>
+        <div className="text-ink-muted mx-auto mt-6 max-w-xl space-y-1.5 text-sm leading-relaxed sm:text-[15px]">
+          <p>
+            Computer Science student at Virginia Tech (Math minor, graduating December
+            2028) and undergraduate researcher in the VTURCS Lab.
+          </p>
+          <p>
+            Most of my time goes into search and retrieval prototypes, practical LLM
+            tools, and self-hosted software.
+          </p>
+          <p>
+            I also run a Debian 13 home server where I test backups, automation scripts,
+            and hardware ideas.
+          </p>
+          <p>
+            Outside of class and lab work, I like taking rough ideas from hackathons or
+            notes and turning them into real builds.
+          </p>
+        </div>
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-9 flex flex-wrap items-start justify-center gap-3">
           <button
             type="button"
             onClick={handleScrollToTimeline}
-            className="bg-accent-fill hover:bg-accent-fill-hover inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-colors"
+            className="bg-accent-fill hover:bg-accent-fill-hover inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors"
           >
             <span>Scroll to timeline</span>
             <ArrowDown className="h-4 w-4" aria-hidden="true" />
           </button>
 
-          <button
-            type="button"
-            onClick={onOpenAssistant}
-            className="liquid-glass liquid-glass-sheen text-ink inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium transition-transform active:scale-[0.98]"
-          >
-            <span>Ask AI</span>
-            <span className="text-accent-secondary font-mono text-[10px]">Phase 4</span>
-          </button>
+          <EmailPopover triggerLabel="Email" />
         </div>
 
-        <nav
-          aria-label="Quick section links"
-          className="text-ink-muted mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm"
-        >
-          <Link
-            to="/projects"
+        <div className="text-ink-muted mt-6 flex items-center justify-center gap-6 text-sm">
+          <a
+            href="https://github.com/Unfounded3"
+            target="_blank"
+            rel="noreferrer"
             className="hover:text-accent-ink inline-flex items-center gap-1 underline underline-offset-4 transition-colors"
           >
-            Projects
+            <span>GitHub</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-          <Link
-            to="/homelab"
+          </a>
+          <a
+            href="https://www.linkedin.com/in/sai-lalit-chandra/"
+            target="_blank"
+            rel="noreferrer"
             className="hover:text-accent-ink inline-flex items-center gap-1 underline underline-offset-4 transition-colors"
           >
-            Homelab
+            <span>LinkedIn</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-          <Link
-            to="/contact"
-            className="hover:text-accent-ink inline-flex items-center gap-1 underline underline-offset-4 transition-colors"
-          >
-            Contact
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </nav>
+          </a>
+        </div>
       </motion.div>
 
       {/* 4-layer muted vector Blue Ridge foothills parallax */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%]"
       >
         {/* Layer 1 — Distant ridge */}
         <motion.svg
@@ -160,7 +158,7 @@ export function ParallaxHero({ onOpenAssistant }: ParallaxHeroProps) {
           />
         </motion.svg>
 
-        {/* Layer 3 — Warm foreground ridge */}
+        {/* Layer 3 — Mid-foreground ridge */}
         <motion.svg
           style={{ y: ridgeNearY }}
           viewBox="0 0 1440 320"
@@ -173,7 +171,7 @@ export function ParallaxHero({ onOpenAssistant }: ParallaxHeroProps) {
           />
         </motion.svg>
 
-        {/* Layer 4 — Ground plane seamlessly blending into the timeline's opening era color */}
+        {/* Layer 4 — Ground plane seamlessly blending into the chapter break bridge */}
         <motion.svg
           style={{ y: ridgeFrontY }}
           viewBox="0 0 1440 200"
