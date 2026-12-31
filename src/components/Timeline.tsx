@@ -11,19 +11,33 @@ import {
 } from '../data/timeline';
 import { FLUID_EASE } from './Reveal';
 
-function statusTone(status?: TimelineEntry['status']) {
-  if (status === 'Active') return 'bg-accent';
-  if (status === 'Planned') return 'bg-accent-secondary';
-  return 'bg-ink-muted/45';
+function EntryBody({ entry }: { entry: TimelineEntry }) {
+  return (
+    <>
+      <p className="text-ink-muted font-mono text-xs tabular-nums sm:col-span-4 lg:col-span-3">
+        {entry.period}
+      </p>
+
+      <div className="sm:col-span-8 lg:col-span-9">
+        <h3 className="font-display text-ink group-hover:text-accent-ink inline-flex items-baseline gap-1.5 text-base font-bold tracking-tight transition-colors sm:text-lg">
+          <span>{entry.title}</span>
+          {entry.link ? (
+            <ArrowUpRight
+              className="text-ink-muted/60 group-hover:text-accent-ink h-3.5 w-3.5 shrink-0 translate-y-[1px] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          ) : null}
+        </h3>
+        <p className="text-ink-muted mt-2 max-w-2xl text-sm leading-relaxed">
+          {entry.summary}
+        </p>
+      </div>
+    </>
+  );
 }
 
 export function Timeline() {
   const [filter, setFilter] = useState<TimelineFilter>('All');
-
-  const countFor = (tab: TimelineFilter) =>
-    tab === 'All'
-      ? TIMELINE_ENTRIES.length
-      : TIMELINE_ENTRIES.filter((entry) => entry.category === tab).length;
 
   const filtered =
     filter === 'All'
@@ -36,49 +50,40 @@ export function Timeline() {
   })).filter((section) => section.items.length > 0);
 
   return (
-    <div className="space-y-10">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div
-          role="tablist"
-          aria-label="Filter timeline"
-          className="liquid-glass inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full p-1"
-        >
-          {TIMELINE_FILTERS.map((tab) => {
-            const active = filter === tab;
-            return (
-              <button
-                key={tab}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setFilter(tab)}
-                className={[
-                  'relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:text-sm',
-                  active ? 'text-ink' : 'text-ink-muted hover:text-ink',
-                ].join(' ')}
-              >
-                {active ? (
-                  <motion.span
-                    layoutId="timeline-filter-pill"
-                    transition={{ duration: 0.34, ease: FLUID_EASE }}
-                    className="liquid-glass-pill-active absolute inset-0 rounded-full"
-                  />
-                ) : null}
-                <span className="relative z-10">{tab}</span>
-                <span className="text-ink-muted relative z-10 font-mono text-[11px] tabular-nums">
-                  {countFor(tab)}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <p className="text-ink-muted text-xs">
-          Chronological order · 2023 through Roadmap
-        </p>
+    <div className="space-y-12">
+      <div
+        role="tablist"
+        aria-label="Filter timeline"
+        className="liquid-glass inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full p-1"
+      >
+        {TIMELINE_FILTERS.map((tab) => {
+          const active = filter === tab;
+          return (
+            <button
+              key={tab}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setFilter(tab)}
+              className={[
+                'relative inline-flex shrink-0 cursor-pointer items-center rounded-full px-4 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:text-sm',
+                active ? 'text-ink' : 'text-ink-muted hover:text-ink',
+              ].join(' ')}
+            >
+              {active ? (
+                <motion.span
+                  layoutId="timeline-filter-pill"
+                  transition={{ duration: 0.34, ease: FLUID_EASE }}
+                  className="liquid-glass-pill-active absolute inset-0 rounded-full"
+                />
+              ) : null}
+              <span className="relative z-10">{tab}</span>
+            </button>
+          );
+        })}
       </div>
 
-      <div className="space-y-14">
+      <div className="space-y-16">
         {grouped.map((section) => (
           <motion.section
             key={`${filter}-${section.group}`}
@@ -87,76 +92,51 @@ export function Timeline() {
             transition={{ duration: 0.42, ease: FLUID_EASE }}
             aria-label={section.group}
           >
-            <div className="border-border mb-5 flex items-baseline justify-between border-b pb-2.5">
+            <div className="border-border mb-2 border-b pb-3">
               <h2 className="font-display text-ink text-2xl font-bold tracking-tight tabular-nums">
                 {section.group}
               </h2>
-              <span className="text-ink-muted font-mono text-xs tabular-nums">
-                {section.items.length} {section.items.length === 1 ? 'item' : 'items'}
-              </span>
             </div>
 
-            <ol className="divide-border/70 divide-y">
-              {section.items.map((entry) => (
-                <li
-                  key={entry.id}
-                  className="group grid gap-2 py-5 transition-colors sm:grid-cols-12 sm:gap-6"
-                >
-                  <div className="flex items-start gap-2.5 sm:col-span-4 lg:col-span-3">
-                    <span
-                      aria-hidden="true"
-                      className={[
-                        'mt-1.5 h-2 w-2 shrink-0 rounded-full',
-                        statusTone(entry.status),
-                      ].join(' ')}
-                    />
-                    <div>
-                      <p className="text-ink font-mono text-xs font-medium tabular-nums">
-                        {entry.period}
-                      </p>
-                      <p className="text-ink-muted mt-0.5 text-xs">
-                        {entry.category}
-                        {entry.status ? ` · ${entry.status}` : ''}
-                      </p>
-                    </div>
-                  </div>
+            <ol className="divide-border/60 divide-y">
+              {section.items.map((entry) => {
+                const rowClass =
+                  'group grid gap-2.5 py-7 transition-colors sm:grid-cols-12 sm:items-baseline sm:gap-8';
 
-                  <div className="sm:col-span-8 lg:col-span-9">
-                    <h3 className="font-display text-ink text-base font-bold tracking-tight sm:text-lg">
-                      {entry.title}
-                    </h3>
-                    {entry.organization ? (
-                      <p className="text-ink-muted mt-0.5 text-xs font-medium">
-                        {entry.organization}
-                      </p>
-                    ) : null}
-                    <p className="text-ink-muted mt-2 max-w-2xl text-sm leading-relaxed">
-                      {entry.summary}
-                    </p>
-                    {entry.link ? (
-                      entry.link.external ? (
+                if (entry.link) {
+                  if (entry.link.external) {
+                    return (
+                      <li key={entry.id}>
                         <a
                           href={entry.link.to}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-accent-ink hover:text-accent-secondary mt-2 inline-flex items-center gap-1 text-xs font-medium underline underline-offset-4 transition-colors"
+                          className={`${rowClass} hover:bg-band/40 -mx-3 rounded-xl px-3`}
                         >
-                          {entry.link.label}
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          <EntryBody entry={entry} />
                         </a>
-                      ) : (
-                        <Link
-                          to={entry.link.to}
-                          className="text-accent-ink hover:text-accent-secondary mt-2 inline-flex items-center gap-1 text-xs font-medium underline underline-offset-4 transition-colors"
-                        >
-                          See {entry.link.label}
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </Link>
-                      )
-                    ) : null}
-                  </div>
-                </li>
-              ))}
+                      </li>
+                    );
+                  }
+
+                  return (
+                    <li key={entry.id}>
+                      <Link
+                        to={entry.link.to}
+                        className={`${rowClass} hover:bg-band/40 -mx-3 rounded-xl px-3`}
+                      >
+                        <EntryBody entry={entry} />
+                      </Link>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={entry.id} className={rowClass}>
+                    <EntryBody entry={entry} />
+                  </li>
+                );
+              })}
             </ol>
           </motion.section>
         ))}

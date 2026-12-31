@@ -36,12 +36,7 @@ export function App() {
                 transition={{ duration: 0.28, ease: FLUID_EASE }}
               >
                 <Routes location={location}>
-                  <Route
-                    path="/"
-                    element={
-                      <OverviewPage onOpenAssistant={() => setAssistantOpen(true)} />
-                    }
-                  />
+                  <Route path="/" element={<OverviewPage />} />
                   <Route path="/projects" element={<ProjectsPage />} />
                   <Route path="/homelab" element={<HomelabPage />} />
                   <Route path="/contact" element={<ContactPage />} />
