@@ -1,13 +1,11 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { useRef, useState } from 'react';
-import { EmailPopoverButton, EmailPopoverPanel } from './EmailPopover';
+import { useRef } from 'react';
+import { EmailPopover } from './EmailPopover';
 import { FLUID_EASE } from './Reveal';
 
 export function ParallaxHero() {
   const heroRef = useRef<HTMLElement>(null);
-  const emailTriggerRef = useRef<HTMLButtonElement>(null);
-  const [emailOpen, setEmailOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -58,7 +56,7 @@ export function ParallaxHero() {
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-[92vh] w-full flex-col items-center justify-center overflow-hidden px-6 pt-28 pb-44 text-center md:px-12"
+      className="relative flex min-h-[92vh] w-full flex-col items-center justify-start overflow-hidden px-6 pt-32 pb-28 text-center sm:pt-36 md:px-12 md:pt-40"
       style={{
         background: 'linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%)',
       }}
@@ -85,8 +83,8 @@ export function ParallaxHero() {
           or hackathons into things people can actually test and use.
         </p>
 
-        {/* Centered action row — overlay popover causes 0px layout shift */}
-        <div className="relative mt-9 inline-flex flex-wrap items-center justify-center gap-3">
+        {/* Reserved slot prevents hero heading, CTA, and scroll progress from jumping */}
+        <div className="mt-9 flex min-h-[296px] flex-col items-center justify-start gap-3.5">
           <button
             type="button"
             onClick={handleScrollToTimeline}
@@ -96,38 +94,36 @@ export function ParallaxHero() {
             <ArrowDown className="h-4 w-4" aria-hidden="true" />
           </button>
 
-          <EmailPopoverButton
-            open={emailOpen}
-            onToggle={() => setEmailOpen((prev) => !prev)}
-            triggerRef={emailTriggerRef}
-          />
+          <EmailPopover label="Email" />
 
-          <EmailPopoverPanel
-            open={emailOpen}
-            onClose={() => setEmailOpen(false)}
-            triggerRef={emailTriggerRef}
-          />
-        </div>
-
-        <div className="text-ink-muted mt-6 flex items-center justify-center gap-6 text-sm">
-          <a
-            href="https://github.com/Unfounded3"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-accent-ink inline-flex items-center gap-1 underline underline-offset-4 transition-colors"
+          <motion.div
+            layout={!shouldReduceMotion}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : { type: 'spring', stiffness: 360, damping: 32 }
+            }
+            className="text-ink-muted mt-2 flex items-center justify-center gap-6 text-sm"
           >
-            <span>GitHub</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/sai-lalit-chandra/"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-accent-ink inline-flex items-center gap-1 underline underline-offset-4 transition-colors"
-          >
-            <span>LinkedIn</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+            <a
+              href="https://github.com/Unfounded3"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-accent-ink inline-flex items-center gap-1 underline underline-offset-4 transition-colors"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/sai-lalit-chandra/"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-accent-ink inline-flex items-center gap-1 underline underline-offset-4 transition-colors"
+            >
+              <span>LinkedIn</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </motion.div>
         </div>
       </motion.div>
 

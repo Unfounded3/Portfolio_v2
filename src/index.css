@@ -49,7 +49,17 @@
   );
   --glass-card-border: rgba(255, 255, 255, 0.4);
   --glass-card-shadow: 0 6px 20px -18px rgba(26, 26, 25, 0.1);
-  --email-popover-bg: rgba(255, 255, 255, 0.92);
+  --email-popover-bg: rgba(255, 255, 255, 0.96);
+  --email-popover-border: #2493e2;
+  --email-popover-shadow:
+    0 16px 40px -14px rgba(26, 26, 25, 0.16), 0 0 0 1px rgba(36, 147, 226, 0.1);
+  --email-row-bg: rgba(26, 26, 25, 0.04);
+  --email-row-border: rgba(26, 26, 25, 0.08);
+  --email-link: #1466a6;
+  --email-copy-bg: #ffffff;
+  --email-copy-text: #1a1a19;
+  --email-copy-border: rgba(26, 26, 25, 0.14);
+  --email-solid-fallback: #ffffff;
   --glass-border: rgba(255, 255, 255, 0.74);
   --glass-outer-ring: rgba(26, 26, 25, 0.08);
   --glass-specular-top: rgba(255, 255, 255, 0.92);
@@ -106,7 +116,17 @@
   );
   --glass-card-border: rgba(255, 255, 255, 0.07);
   --glass-card-shadow: 0 8px 22px -18px rgba(0, 0, 0, 0.38);
-  --email-popover-bg: rgba(20, 25, 30, 0.92);
+  --email-popover-bg: rgba(24, 31, 38, 0.96);
+  --email-popover-border: #38a3f1;
+  --email-popover-shadow:
+    0 20px 46px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(56, 163, 241, 0.14);
+  --email-row-bg: rgba(255, 255, 255, 0.06);
+  --email-row-border: rgba(255, 255, 255, 0.1);
+  --email-link: #7cc4fa;
+  --email-copy-bg: rgba(255, 255, 255, 0.12);
+  --email-copy-text: #ffffff;
+  --email-copy-border: rgba(255, 255, 255, 0.2);
+  --email-solid-fallback: #181f26;
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-outer-ring: rgba(0, 0, 0, 0.45);
   --glass-specular-top: rgba(255, 255, 255, 0.2);
@@ -213,8 +233,23 @@ html.lenis body {
   background: var(--email-popover-bg);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1.5px solid var(--brand-accent);
-  box-shadow: var(--glass-shadow);
+  border: 1.5px solid var(--email-popover-border);
+  box-shadow: var(--email-popover-shadow);
+}
+
+.email-popover-row {
+  background: var(--email-row-bg);
+  border: 1px solid var(--email-row-border);
+}
+
+.email-popover-link {
+  color: var(--email-link);
+}
+
+.email-popover-copy {
+  background: var(--email-copy-bg);
+  color: var(--email-copy-text);
+  border: 1px solid var(--email-copy-border);
 }
 
 .liquid-glass-sheen {
@@ -244,11 +279,17 @@ html.lenis body {
 @media (prefers-reduced-transparency: reduce) {
   .liquid-glass,
   .liquid-glass-drawer,
-  .timeline-card-surface,
-  .email-popover-surface {
+  .timeline-card-surface {
     background: var(--glass-solid-fallback);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+
+  .email-popover-surface,
+  .email-popover-morph-open {
+    background: var(--email-solid-fallback) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 }
 

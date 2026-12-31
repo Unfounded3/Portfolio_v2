@@ -8,43 +8,15 @@ const EMAILS = [
   { label: 'Personal', address: 'ksailalit@gmail.com' },
 ] as const;
 
-export interface EmailPopoverButtonProps {
-  open: boolean;
-  onToggle: () => void;
-  triggerRef: React.RefObject<HTMLButtonElement | null>;
+export interface EmailPopoverProps {
   label?: string;
 }
 
-export function EmailPopoverButton({
-  open,
-  onToggle,
-  triggerRef,
-  label = 'Email',
-}: EmailPopoverButtonProps) {
-  return (
-    <button
-      ref={triggerRef}
-      type="button"
-      aria-expanded={open}
-      aria-controls="hero-email-panel"
-      onClick={onToggle}
-      className="bg-accent-fill hover:bg-accent-fill-hover inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors"
-    >
-      <Mail className="h-4 w-4" aria-hidden="true" />
-      <span>{label}</span>
-    </button>
-  );
-}
-
-export interface EmailPopoverPanelProps {
-  open: boolean;
-  onClose: () => void;
-  triggerRef: React.RefObject<HTMLButtonElement | null>;
-}
-
-export function EmailPopoverPanel({ open, onClose, triggerRef }: EmailPopoverPanelProps) {
+export function EmailPopover({ label = 'Email' }: EmailPopoverProps) {
+  const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -52,20 +24,14 @@ export function EmailPopoverPanel({ open, onClose, triggerRef }: EmailPopoverPan
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        onClose();
-        triggerRef.current?.focus();
+        setOpen(false);
+        window.requestAnimationFrame(() => triggerRef.current?.focus());
       }
     };
 
     const handlePointerDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (
-        panelRef.current &&
-        !panelRef.current.contains(target) &&
-        triggerRef.current &&
-        !triggerRef.current.contains(target)
-      ) {
-        onClose();
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setOpen(false);
       }
     };
 
@@ -76,7 +42,12 @@ export function EmailPopoverPanel({ open, onClose, triggerRef }: EmailPopoverPan
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('pointerdown', handlePointerDown);
     };
-  }, [open, onClose, triggerRef]);
+  }, [open]);
+
+  const handleClose = () => {
+    setOpen(false);
+    window.requestAnimationFrame(() => triggerRef.current?.focus());
+  };
 
   const handleCopy = async (address: string) => {
     try {
@@ -90,85 +61,134 @@ export function EmailPopoverPanel({ open, onClose, triggerRef }: EmailPopoverPan
     }
   };
 
+  const morphTransition = shouldReduceMotion
+    ? { duration: 0 }
+    : { type: 'spring' as const, stiffness: 360, damping: 32 };
+
   return (
-    <AnimatePresence>
-      {open ? (
-        <motion.div
-          ref={panelRef}
-          id="hero-email-panel"
-          role="dialog"
-          aria-label="Email addresses"
-          initial={shouldReduceMotion ? false : { opacity: 0, y: -6, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4, scale: 0.98 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: FLUID_EASE }}
-          className="email-popover-surface absolute top-full left-1/2 z-40 mt-3 w-[min(calc(100vw-2.5rem),22rem)] -translate-x-1/2 rounded-2xl p-4 text-left"
-        >
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <span className="text-ink-muted inline-flex items-center gap-1.5 font-mono text-[11px] font-medium">
-              <Mail className="text-accent h-3.5 w-3.5" aria-hidden="true" />
-              <span>Email</span>
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                triggerRef.current?.focus();
-              }}
-              aria-label="Close email panel"
-              className="text-ink-muted hover:bg-subtle hover:text-ink inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-colors"
-            >
-              <X className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          </div>
+    <motion.div
+      ref={containerRef}
+      layout={!shouldReduceMotion}
+      transition={morphTransition}
+      animate={{
+        backgroundColor: open ? 'var(--email-popover-bg)' : 'var(--brand-accent-fill)',
+        borderColor: open ? 'var(--email-popover-border)' : 'var(--brand-accent-fill)',
+      }}
+      style={{
+        borderRadius: open ? 16 : 9999,
+        borderWidth: '1.5px',
+        borderStyle: 'solid',
+        backdropFilter: open ? 'blur(22px) saturate(160%)' : 'none',
+        WebkitBackdropFilter: open ? 'blur(22px) saturate(160%)' : 'none',
+        boxShadow: open
+          ? 'var(--email-popover-shadow)'
+          : '0 2px 8px -2px rgba(20, 102, 166, 0.35)',
+      }}
+      className={
+        open
+          ? 'email-popover-morph-open mx-auto w-[min(calc(100vw-3rem),22.5rem)] overflow-hidden text-left'
+          : 'mx-auto inline-flex overflow-hidden transition-[filter] hover:brightness-95'
+      }
+    >
+      <AnimatePresence mode="popLayout" initial={false}>
+        {!open ? (
+          <motion.button
+            ref={triggerRef}
+            key="email-closed"
+            type="button"
+            layout="position"
+            aria-expanded={open}
+            aria-controls="hero-email-panel"
+            onClick={() => setOpen(true)}
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: FLUID_EASE }}
+            className="inline-flex cursor-pointer items-center justify-center gap-2 px-5 py-2 text-sm font-medium whitespace-nowrap text-white"
+          >
+            <Mail className="h-4 w-4" aria-hidden="true" />
+            <span>{label}</span>
+          </motion.button>
+        ) : (
+          <motion.div
+            key="email-open"
+            id="hero-email-panel"
+            role="dialog"
+            aria-label="Email addresses"
+            layout="position"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.22,
+              delay: shouldReduceMotion ? 0 : 0.06,
+              ease: FLUID_EASE,
+            }}
+            className="p-4"
+          >
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="text-ink-muted inline-flex items-center gap-1.5 font-mono text-[11px] font-medium">
+                <Mail className="text-accent h-3.5 w-3.5" aria-hidden="true" />
+                <span>Email</span>
+              </span>
+              <button
+                type="button"
+                onClick={handleClose}
+                aria-label="Close email panel"
+                className="text-ink-muted hover:bg-subtle hover:text-ink inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-colors"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
 
-          <div className="space-y-2">
-            {EMAILS.map((item) => {
-              const isCopied = copied === item.address;
-              return (
-                <div
-                  key={item.address}
-                  className="bg-subtle/75 flex items-center justify-between gap-2 rounded-xl px-3 py-2"
-                >
-                  <div className="min-w-0">
-                    <p className="text-ink-muted text-[10px] font-medium tracking-wide uppercase">
-                      {item.label}
-                    </p>
-                    <a
-                      href={`mailto:${item.address}`}
-                      className="text-accent-ink hover:text-accent-secondary block truncate text-xs font-semibold underline underline-offset-2 transition-colors sm:text-sm"
-                    >
-                      {item.address}
-                    </a>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => void handleCopy(item.address)}
-                    aria-label={`Copy ${item.address}`}
-                    className="border-border bg-surface text-ink hover:border-accent inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors active:scale-95"
+            <div className="space-y-2">
+              {EMAILS.map((item) => {
+                const isCopied = copied === item.address;
+                return (
+                  <div
+                    key={item.address}
+                    className="email-popover-row flex items-center justify-between gap-2 rounded-xl px-3 py-2.5"
                   >
-                    {isCopied ? (
-                      <>
-                        <Check
-                          className="text-accent-secondary h-3 w-3"
-                          aria-hidden="true"
-                        />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3 w-3" aria-hidden="true" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+                    <div className="min-w-0">
+                      <p className="text-ink-muted text-[10px] font-medium tracking-wide uppercase">
+                        {item.label}
+                      </p>
+                      <a
+                        href={`mailto:${item.address}`}
+                        className="email-popover-link hover:text-accent-secondary block truncate text-xs font-semibold underline underline-offset-2 transition-colors sm:text-sm"
+                      >
+                        {item.address}
+                      </a>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => void handleCopy(item.address)}
+                      aria-label={`Copy ${item.address}`}
+                      className="email-popover-copy hover:border-accent inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors active:scale-95"
+                    >
+                      {isCopied ? (
+                        <>
+                          <Check
+                            className="text-accent-secondary h-3 w-3"
+                            aria-hidden="true"
+                          />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" aria-hidden="true" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 }
