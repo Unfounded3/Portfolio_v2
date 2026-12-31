@@ -1,15 +1,126 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 @import 'tailwindcss';
 
-@theme {
-  --color-bg: #f8f7f4;
-  --color-surface: #ffffff;
-  --color-subtle: #f1f0ec;
-  --color-ink: #1a1a19;
-  --color-ink-muted: #6b6a65;
-  --color-accent: #2493e2;
-  --color-accent-ink: #1466a6;
-  --color-accent-secondary: #2f5d62;
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --surface-bg: #f6f4ef;
+  --surface-band: #ece9e1;
+  --surface-panel: #ffffff;
+  --surface-subtle: #eeebe4;
+  --line-hairline: rgba(26, 26, 25, 0.1);
+  --text-primary: #1a1a19;
+  --text-muted: #52555a;
+  --brand-accent: #2493e2;
+  --brand-accent-ink: #1466a6;
+  --brand-accent-fill: #1466a6;
+  --brand-accent-fill-hover: #2f5d62;
+  --brand-secondary: #2f5d62;
+
+  /* Parallax hero sky & Blue Ridge muted silhouettes (Light) */
+  --sky-top: #f7f5f0;
+  --sky-bottom: #e8eef2;
+  --ridge-far: #d6e0e6;
+  --ridge-mid: #c5d3dc;
+  --ridge-near: #d9d6cc;
+  --ridge-front: #f2efe7;
+
+  /* Apple-style Liquid Glass (Light) */
+  --glass-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(248, 246, 240, 0.56) 100%
+  );
+  --glass-drawer-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(246, 244, 239, 0.8) 100%
+  );
+  --glass-pill-active-bg: linear-gradient(
+    180deg,
+    rgba(36, 147, 226, 0.16) 0%,
+    rgba(36, 147, 226, 0.08) 100%
+  );
+  --glass-card-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  --glass-border: rgba(255, 255, 255, 0.74);
+  --glass-outer-ring: rgba(26, 26, 25, 0.08);
+  --glass-specular-top: rgba(255, 255, 255, 0.92);
+  --glass-specular-bottom: rgba(26, 26, 25, 0.05);
+  --glass-shadow:
+    0 12px 36px -12px rgba(26, 26, 25, 0.12), 0 2px 8px -2px rgba(26, 26, 25, 0.06);
+  --glass-solid-fallback: #fdfcfa;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --surface-bg: #111211;
+  --surface-band: #181a18;
+  --surface-panel: #1b1d1c;
+  --surface-subtle: #232624;
+  --line-hairline: rgba(242, 241, 236, 0.1);
+  --text-primary: #f2f1ec;
+  --text-muted: #a9a7a0;
+  --brand-accent: #2493e2;
+  --brand-accent-ink: #5cb3f2;
+  --brand-accent-fill: #1466a6;
+  --brand-accent-fill-hover: #1c7ac0;
+  --brand-secondary: #76b3b8;
+
+  /* Parallax hero sky & Blue Ridge muted silhouettes (Dark) */
+  --sky-top: #101212;
+  --sky-bottom: #182128;
+  --ridge-far: #202d37;
+  --ridge-mid: #1b252d;
+  --ridge-near: #171d20;
+  --ridge-front: #111211;
+
+  /* Apple-style Liquid Glass (Dark) */
+  --glass-bg: linear-gradient(
+    180deg,
+    rgba(38, 41, 39, 0.68) 0%,
+    rgba(22, 24, 23, 0.56) 100%
+  );
+  --glass-drawer-bg: linear-gradient(
+    180deg,
+    rgba(32, 35, 33, 0.88) 0%,
+    rgba(19, 21, 20, 0.82) 100%
+  );
+  --glass-pill-active-bg: linear-gradient(
+    180deg,
+    rgba(36, 147, 226, 0.28) 0%,
+    rgba(36, 147, 226, 0.14) 100%
+  );
+  --glass-card-bg: linear-gradient(
+    180deg,
+    rgba(34, 38, 40, 0.72) 0%,
+    rgba(22, 25, 27, 0.58) 100%
+  );
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-outer-ring: rgba(0, 0, 0, 0.45);
+  --glass-specular-top: rgba(255, 255, 255, 0.2);
+  --glass-specular-bottom: rgba(0, 0, 0, 0.35);
+  --glass-shadow:
+    0 18px 44px -14px rgba(0, 0, 0, 0.58), 0 2px 10px -2px rgba(0, 0, 0, 0.32);
+  --glass-solid-fallback: #191b1a;
+}
+
+@theme inline {
+  --color-bg: var(--surface-bg);
+  --color-band: var(--surface-band);
+  --color-surface: var(--surface-panel);
+  --color-subtle: var(--surface-subtle);
+  --color-border: var(--line-hairline);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--brand-accent);
+  --color-accent-ink: var(--brand-accent-ink);
+  --color-accent-fill: var(--brand-accent-fill);
+  --color-accent-fill-hover: var(--brand-accent-fill-hover);
+  --color-accent-secondary: var(--brand-secondary);
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -18,16 +129,117 @@
 
 @layer base {
   html {
-    background-color: var(--color-bg);
-    color: var(--color-ink);
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
   }
 
   body {
     min-height: 100vh;
-    background-color: var(--color-bg);
-    color: var(--color-ink);
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Lenis smooth scrolling helpers */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Liquid Glass surfaces */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 0 0 1px var(--glass-outer-ring),
+    inset 0 1px 0 var(--glass-specular-top),
+    inset 0 -1px 0 var(--glass-specular-bottom),
+    var(--glass-shadow);
+}
+
+.liquid-glass-drawer {
+  background: var(--glass-drawer-bg);
+  backdrop-filter: blur(28px) saturate(175%);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  border-left: 1px solid var(--glass-border);
+  box-shadow:
+    inset 1px 0 0 var(--glass-specular-top),
+    var(--glass-shadow);
+}
+
+.liquid-glass-pill-active {
+  background: var(--glass-pill-active-bg);
+  border: 1px solid rgba(36, 147, 226, 0.32);
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular-top),
+    0 1px 6px -1px rgba(36, 147, 226, 0.22);
+}
+
+.timeline-card-surface {
+  background: var(--glass-card-bg);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 0 0 1px var(--glass-outer-ring),
+    inset 0 1px 0 var(--glass-specular-top),
+    0 10px 30px -18px rgba(26, 26, 25, 0.16);
+}
+
+.liquid-glass-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.liquid-glass-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass-drawer,
+  .timeline-card-surface {
+    background: var(--glass-solid-fallback);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-sheen::after {
+    display: none;
   }
 }
