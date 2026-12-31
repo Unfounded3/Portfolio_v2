@@ -1,18 +1,20 @@
 import { ArrowUpRight, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { FLUID_EASE } from './Reveal';
 
 interface AgentChatDrawerProps {
   open: boolean;
   onClose: () => void;
 }
 
-const ASSISTANT_SPEC = [
-  { label: 'STATUS', value: 'Planned / Phase 4 (not live)' },
-  { label: 'BACKEND', value: 'FastAPI + RAG over grounded content/*.md' },
-  { label: 'INFERENCE', value: 'Cloud LLM API (no local LLM on 2nd-gen i3)' },
-  { label: 'HOST', value: 'Private LAN Dell Debian 13 node' },
-  { label: 'PRIOR WORK', value: 'nmeis-assistant (private school chatbot)' },
+const ASSISTANT_FACTS = [
+  { label: 'Status', value: 'Planned for Phase 4 — not live yet' },
+  { label: 'Backend', value: 'FastAPI retrieval service over my portfolio notes' },
+  { label: 'Model', value: 'Cloud language model API (no local LLM on the older i3)' },
+  { label: 'Host', value: 'My private Debian 13 home server' },
+  { label: 'Earlier work', value: 'NMEIS school chatbot (private repo)' },
 ] as const;
 
 export function AgentChatDrawer({ open, onClose }: AgentChatDrawerProps) {
@@ -33,104 +35,112 @@ export function AgentChatDrawer({ open, onClose }: AgentChatDrawerProps) {
     };
   }, [open, onClose]);
 
-  if (!open) return null;
-
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="assistant-drawer-title"
-      className="fixed inset-0 z-50 flex justify-end"
-    >
-      <div
-        aria-hidden="true"
-        onClick={onClose}
-        className="fixed inset-0 bg-black/45 transition-opacity"
-      />
-
-      <aside className="border-border bg-surface relative z-10 flex h-full w-full max-w-md flex-col border-l">
-        <div className="border-border flex items-center justify-between border-b px-6 py-4">
-          <div>
-            <p className="text-accent-secondary font-mono text-[10px] tracking-widest uppercase">
-              Planned / Phase 4
-            </p>
-            <h2
-              id="assistant-drawer-title"
-              className="font-display text-ink mt-0.5 text-lg font-bold tracking-tight"
-            >
-              Ask AI — Architecture Spec
-            </h2>
-          </div>
-
-          <button
-            type="button"
+    <AnimatePresence>
+      {open ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="assistant-drawer-title"
+          className="fixed inset-0 z-50 flex justify-end"
+        >
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
             onClick={onClose}
-            aria-label="Close Ask AI drawer"
-            className="border-border bg-bg text-ink hover:border-accent hover:bg-subtle inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xs border transition-colors"
+            className="fixed inset-0 bg-black/35 backdrop-blur-[2px]"
+          />
+
+          <motion.aside
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ duration: 0.42, ease: FLUID_EASE }}
+            className="liquid-glass-drawer relative z-10 flex h-full w-full max-w-md flex-col sm:rounded-l-3xl"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="flex-1 overflow-y-auto px-6 py-6">
-          <p className="text-ink-muted text-sm leading-relaxed">
-            Interactive Q&amp;A is intentionally disabled until the retrieval backend is
-            deployed. The previous <code className="font-mono text-xs">Portfolio_v1</code>{' '}
-            ChatBot navbar link was a non-functional placeholder; v2 tracks the real
-            service as a Phase 4 milestone.
-          </p>
-
-          <dl className="border-border divide-border mt-6 divide-y border-y">
-            {ASSISTANT_SPEC.map((row) => (
-              <div
-                key={row.label}
-                className="grid grid-cols-3 items-baseline gap-3 py-3 text-sm"
-              >
-                <dt className="text-ink-muted col-span-1 font-mono text-[10px] tracking-wider">
-                  {row.label}
-                </dt>
-                <dd className="text-ink col-span-2 font-medium">{row.value}</dd>
+            <div className="border-border flex items-start justify-between border-b px-7 pt-7 pb-5">
+              <div>
+                <span className="border-border bg-subtle/80 text-accent-secondary inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] tracking-wide">
+                  Planned · Phase 4
+                </span>
+                <h2
+                  id="assistant-drawer-title"
+                  className="font-display text-ink mt-3 text-xl font-bold tracking-tight"
+                >
+                  About the AI assistant
+                </h2>
               </div>
-            ))}
-          </dl>
 
-          <div className="mt-6 space-y-2">
-            <p className="text-ink-muted font-mono text-[10px] tracking-wider uppercase">
-              Explore Now
-            </p>
-            <div className="border-border divide-border flex flex-col divide-y border">
-              <Link
-                to="/projects"
+              <button
+                type="button"
                 onClick={onClose}
-                className="text-ink hover:bg-subtle hover:text-accent-ink flex items-center justify-between px-3.5 py-2.5 text-sm font-medium transition-colors"
+                aria-label="Close AI assistant drawer"
+                className="border-border bg-surface/70 text-ink hover:border-accent/60 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-colors"
               >
-                <span>Grounded Projects Index</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/homelab"
-                onClick={onClose}
-                className="text-ink hover:bg-subtle hover:text-accent-ink flex items-center justify-between px-3.5 py-2.5 text-sm font-medium transition-colors"
-              >
-                <span>Homelab &amp; Phase 4 Topology</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/contact"
-                onClick={onClose}
-                className="text-ink hover:bg-subtle hover:text-accent-ink flex items-center justify-between px-3.5 py-2.5 text-sm font-medium transition-colors"
-              >
-                <span>Direct Contact Directory</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
-          </div>
-        </div>
 
-        <div className="border-border bg-bg text-ink-muted border-t px-6 py-3 font-mono text-[10px] tracking-wider uppercase">
-          Static frontend · Cloudflare Pages / GitHub Pages
+            <div className="flex-1 overflow-y-auto px-7 py-6">
+              <p className="text-ink-muted text-sm leading-relaxed">
+                This drawer isn&apos;t live yet—I&apos;d rather show what&apos;s planned
+                than put up a placeholder chat box. Once Phase 4 is ready, it will answer
+                questions about my background and projects using a FastAPI retrieval
+                backend on my home server connected to a cloud language model API (my
+                2nd-gen i3 isn&apos;t meant for running local models).
+              </p>
+
+              <dl className="divide-border border-border mt-8 divide-y border-y">
+                {ASSISTANT_FACTS.map((item) => (
+                  <div key={item.label} className="py-3.5 text-sm">
+                    <dt className="text-ink-muted font-mono text-[11px]">{item.label}</dt>
+                    <dd className="text-ink mt-0.5 font-medium">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-8">
+                <p className="text-ink-muted mb-3 text-xs font-medium">
+                  In the meantime, explore directly
+                </p>
+                <div className="flex flex-col gap-2">
+                  <Link
+                    to="/projects"
+                    onClick={onClose}
+                    className="hover:bg-subtle/70 text-ink hover:text-accent-ink flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors"
+                  >
+                    <span>Projects &amp; research</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    to="/homelab"
+                    onClick={onClose}
+                    className="hover:bg-subtle/70 text-ink hover:text-accent-ink flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors"
+                  >
+                    <span>Homelab &amp; roadmap</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    to="/contact"
+                    onClick={onClose}
+                    className="hover:bg-subtle/70 text-ink hover:text-accent-ink flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors"
+                  >
+                    <span>Get in touch</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="border-border text-ink-muted border-t px-7 py-4 text-xs">
+              Static site hosted for Cloudflare Pages or GitHub Pages.
+            </div>
+          </motion.aside>
         </div>
-      </aside>
-    </div>
+      ) : null}
+    </AnimatePresence>
   );
 }

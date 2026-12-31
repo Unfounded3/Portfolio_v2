@@ -1,11 +1,12 @@
 import { Menu, Moon, Sun, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import type { Theme } from '../hooks/useTheme';
+import { FLUID_EASE } from './Reveal';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Overview', end: true },
-  { to: '/timeline', label: 'Timeline', end: false },
+  { to: '/', label: 'Home', end: true },
   { to: '/projects', label: 'Projects', end: false },
   { to: '/homelab', label: 'Homelab', end: false },
   { to: '/contact', label: 'Contact', end: false },
@@ -30,49 +31,57 @@ export function Navbar({ theme, onToggleTheme, onOpenAssistant }: NavbarProps) {
   }, [menuOpen]);
 
   return (
-    <header className="border-border bg-bg sticky top-0 z-30 border-b">
+    <header className="pointer-events-none sticky top-0 z-30 w-full px-4 pt-3 sm:px-6 md:px-10 lg:px-14">
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex h-14 max-w-5xl items-stretch justify-between px-6 sm:px-8"
+        className="liquid-glass pointer-events-auto mx-auto flex max-w-[1440px] items-center justify-between gap-4 rounded-full px-4 py-2 sm:px-6"
       >
-        <div className="flex items-stretch gap-8">
-          <NavLink
-            to="/"
-            onClick={() => setMenuOpen(false)}
-            className="font-display text-ink hover:text-accent-ink flex items-center text-base font-bold tracking-tight transition-colors"
-          >
-            Sai Lalit
-          </NavLink>
+        <NavLink
+          to="/"
+          onClick={() => setMenuOpen(false)}
+          className="font-display text-ink hover:text-accent-ink shrink-0 rounded-full text-sm font-bold tracking-tight whitespace-nowrap transition-colors sm:text-[15px]"
+        >
+          <span className="hidden lg:inline">Sai Lalit Chandra Kakumani</span>
+          <span className="lg:hidden">Sai Lalit</span>
+        </NavLink>
 
-          <div className="hidden items-stretch gap-6 md:flex">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  [
-                    'relative flex items-center border-b-2 text-sm font-medium transition-colors',
-                    isActive
-                      ? 'border-accent text-ink -mb-px'
-                      : 'text-ink-muted hover:text-ink -mb-px border-transparent',
-                  ].join(' ')
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </div>
+        <div className="hidden items-center gap-1 md:flex">
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                [
+                  'relative rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
+                  isActive ? 'text-ink' : 'text-ink-muted hover:text-ink',
+                ].join(' ')
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  {isActive ? (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ duration: 0.36, ease: FLUID_EASE }}
+                      className="liquid-glass-pill-active absolute inset-0 rounded-full"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{item.label}</span>
+                </>
+              )}
+            </NavLink>
+          ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={onOpenAssistant}
-            className="border-border bg-surface text-ink hover:border-accent hover:bg-subtle inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xs border px-2.5 text-xs font-medium transition-colors"
+            className="liquid-glass-sheen border-border bg-surface/65 text-ink hover:border-accent/60 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-medium whitespace-nowrap transition-colors"
           >
             <span>Ask AI</span>
-            <span className="text-accent-secondary font-mono text-[10px] tracking-wider uppercase">
+            <span className="text-accent-secondary hidden font-mono text-[10px] tracking-wide sm:inline">
               Phase 4
             </span>
           </button>
@@ -82,7 +91,7 @@ export function Navbar({ theme, onToggleTheme, onOpenAssistant }: NavbarProps) {
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="border-border bg-surface text-ink hover:border-accent hover:bg-subtle inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xs border transition-colors"
+            className="border-border bg-surface/65 text-ink hover:border-accent/60 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-colors"
           >
             {theme === 'dark' ? (
               <Sun className="h-3.5 w-3.5" aria-hidden="true" />
@@ -97,7 +106,7 @@ export function Navbar({ theme, onToggleTheme, onOpenAssistant }: NavbarProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="border-border bg-surface text-ink hover:bg-subtle inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xs border transition-colors md:hidden"
+            className="border-border bg-surface/65 text-ink hover:border-accent/60 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-colors md:hidden"
           >
             {menuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -108,30 +117,39 @@ export function Navbar({ theme, onToggleTheme, onOpenAssistant }: NavbarProps) {
         </div>
       </nav>
 
-      {menuOpen ? (
-        <div id="mobile-nav" className="border-border bg-surface border-t md:hidden">
-          <div className="divide-subtle mx-auto flex max-w-5xl flex-col divide-y px-6 sm:px-8">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                onClick={() => setMenuOpen(false)}
-                className={({ isActive }) =>
-                  [
-                    'flex items-center justify-between py-3 text-sm font-medium transition-colors',
-                    isActive
-                      ? 'border-accent text-ink border-l-2 pl-3'
-                      : 'text-ink-muted hover:text-ink',
-                  ].join(' ')
-                }
-              >
-                <span>{item.label}</span>
-              </NavLink>
-            ))}
-          </div>
-        </div>
-      ) : null}
+      <AnimatePresence>
+        {menuOpen ? (
+          <motion.div
+            id="mobile-nav"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.24, ease: FLUID_EASE }}
+            className="liquid-glass pointer-events-auto mx-auto mt-2 max-w-[1440px] rounded-2xl p-2 md:hidden"
+          >
+            <div className="flex flex-col gap-0.5">
+              {NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  onClick={() => setMenuOpen(false)}
+                  className={({ isActive }) =>
+                    [
+                      'rounded-xl px-4 py-2.5 text-sm font-medium transition-colors',
+                      isActive
+                        ? 'liquid-glass-pill-active text-ink'
+                        : 'text-ink-muted hover:text-ink hover:bg-subtle/60',
+                    ].join(' ')
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </header>
   );
 }
