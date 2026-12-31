@@ -159,7 +159,7 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     group: '2026',
     period: '2026',
     title: 'Dell Debian 13 Home Server',
-    organization: 'Private LAN (details redacted)',
+    organization: 'Private LAN',
     category: 'Systems',
     status: 'Active',
     summary:

@@ -1,7 +1,7 @@
 import { Reveal } from '../components/Reveal';
 
 const NODE_FACTS = [
-  { label: 'Role', value: 'Primary private LAN home server (SSH user & IP redacted)' },
+  { label: 'Role', value: 'Primary private LAN home server' },
   {
     label: 'OS & hardware',
     value: 'Debian 13 · Dell 2nd-gen Intel Core i3 · 8 GB RAM · 4 GB swap',
@@ -60,8 +60,7 @@ export function HomelabPage() {
           </h1>
           <p className="text-ink-muted mt-4 text-sm leading-relaxed sm:text-base">
             My self-hosted Debian 13 home server, the networks running on it, and where
-            I&apos;m taking it over the next few phases. Private details like my SSH
-            username and local IP are left out on purpose.
+            I&apos;m taking it over the next few phases.
           </p>
         </div>
 
